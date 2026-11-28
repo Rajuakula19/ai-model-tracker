@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rajuakula19.github.io/rajuakula19ai-model-traker/sitemap.xml
+Sitemap: https://rajuakula19.github.io/ai-model-tracker/sitemap.xml

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qwen: Qwen3.5-Flash API Pricing, Context Length &amp; Cost Calculator</title>
+  <meta name="description" content="Qwen: Qwen3.5-Flash (qwen/qwen3.5-flash-02-23) API pricing: $0.065 input / 1M, $0.260 output / 1M, 1,000,000 tokens context window, 65,536 tokens max output, benchmarks, and cost calculator.">
+  <link rel="canonical" href="https://rajuakula19.github.io/rajuakula19ai-model-traker/models/qwen-qwen3-5-flash-02-23.html">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131a2e;
+      --surface-2: #1b2440;
+      --border: #2a3558;
+      --text: #eef2ff;
+      --muted: #9aa7c7;
+      --accent: #60a5fa;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+      --drop: #22c55e;
+      --new: #a78bfa;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #090d1a 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 20px 16px 48px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: clamp(1.35rem, 2.5vw, 1.9rem); letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.9rem; }
+    .ad-slot {
+      margin: 18px 0;
+      padding: 14px 18px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: rgba(27, 36, 64, 0.45);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .ad-tag {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); border: 1px solid var(--border); padding: 2px 7px; border-radius: 999px;
+    }
+    .ad-cta {
+      background: var(--accent); color: #081022; font-weight: 600;
+      padding: 7px 14px; border-radius: 8px; font-size: 0.85rem; white-space: nowrap;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px; margin: 18px 0;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); }
+    .stat-value { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin: 18px 0;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 1.1rem; }
+    .calc-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px;
+      align-items: end;
+    }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
+    input[type="text"], input[type="number"], select {
+      width: 100%; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-size: 0.92rem;
+    }
+    .calc-result {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-size: 0.92rem;
+    }
+    .controls {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 10px;
+      align-items: end;
+    }
+    @media (max-width: 860px) {
+      .controls { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .controls { grid-template-columns: 1fr; }
+    }
+    .toggle-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+      user-select: none; white-space: nowrap;
+    }
+    .toggle-pill input { accent-color: var(--accent-2); width: 16px; height: 16px; margin: 0; }
+    .meta-row {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin: 12px 0 8px; font-size: 0.85rem; color: var(--muted);
+    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 0.88rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th {
+      background: var(--surface-2); color: var(--muted); font-weight: 600;
+      cursor: pointer; user-select: none; white-space: nowrap;
+    }
+    th:hover { color: var(--text); }
+    tbody tr:hover { background: rgba(96, 165, 250, 0.06); }
+    .model-name { font-weight: 600; color: var(--text); }
+    .model-link { color: var(--text); font-weight: 600; }
+    .model-link:hover { color: var(--accent); }
+    .model-id { font-size: 0.78rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, monospace; }
+    .badge {
+      display: inline-block; padding: 2px 7px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 600; margin-right: 4px;
+    }
+    .b-free { background: rgba(52, 211, 153, 0.16); color: var(--accent-2); }
+    .b-new { background: rgba(167, 139, 250, 0.18); color: var(--new); }
+    .b-drop { background: rgba(34, 197, 94, 0.18); color: var(--drop); }
+    .b-chg { background: rgba(251, 191, 36, 0.18); color: var(--warn); }
+    .b-use { background: rgba(96, 165, 250, 0.15); color: var(--accent); }
+    .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .affiliate-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px; margin: 18px 0;
+    }
+    .two-col {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px; margin-top: 20px;
+    }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; color: var(--muted);
+    }
+    .breadcrumb { font-size: 0.88rem; color: var(--muted); margin-bottom: 10px; }
+    footer {
+      margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.82rem; text-align: center;
+    }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">&larr; Back to All Models</a> / <span>qwen</span> / <span>Qwen: Qwen3.5-Flash</span></div>
+
+    <header>
+      <div>
+        <h1>Qwen: Qwen3.5-Flash</h1>
+        <div class="subtitle"><span class="model-id">qwen/qwen3.5-flash-02-23</span> &middot; <span class="badge b-use">multimodal</span></div>
+      </div>
+      <nav>
+        <a href="../index.html">All Models</a>
+        <a href="#model-calculator">Cost Calculator</a>
+        <a href="#specs">Specs</a>
+        <a href="#alternatives">Alternatives</a>
+      </nav>
+    </header>
+
+    <aside class="ad-slot" aria-label="Sponsored partner slot">
+      <div>
+        <span class="ad-tag">Sponsored / Affiliate Slot</span>
+        <strong style="margin-left:8px;">Run Qwen: Qwen3.5-Flash via Unified API</strong>
+        <div class="subtitle">Compare pay-as-you-go inference routes, monitor latency, and claim starter API credits.</div>
+      </div>
+      <a class="ad-cta" href="../index.html#methodology" rel="sponsored nofollow">Compare Providers</a>
+    </aside>
+
+    <section class="panel"><h2>Overview</h2><p>The Qwen3.5 native vision-language Flash models are built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. Compared to the...</p></section>
+
+    <section class="stats-grid" aria-label="Key pricing highlights">
+      <div class="stat-card"><div class="stat-label">Input Price / 1M</div><div class="stat-value">$0.065</div></div>
+      <div class="stat-card"><div class="stat-label">Output Price / 1M</div><div class="stat-value">$0.260</div></div>
+      <div class="stat-card"><div class="stat-label">Context Window</div><div class="stat-value">1M</div></div>
+      <div class="stat-card"><div class="stat-label">Est. Cost / 1,000 Tasks</div><div class="stat-value" style="color:var(--accent-2)">$0.195</div></div>
+    </section>
+
+    <section id="model-calculator" class="panel">
+      <h2>Qwen: Qwen3.5-Flash Interactive Task Cost Calculator</h2>
+      <div class="calc-grid">
+        <div>
+          <label for="m-tasks">Number of Tasks</label>
+          <input id="m-tasks" type="number" min="1" step="100" value="1000">
+        </div>
+        <div>
+          <label for="m-in">Avg Input Tokens / Task</label>
+          <input id="m-in" type="number" min="0" step="100" value="1000">
+        </div>
+        <div>
+          <label for="m-out">Avg Output Tokens / Task</label>
+          <input id="m-out" type="number" min="0" step="100" value="500">
+        </div>
+        <div class="calc-result">
+          <div class="stat-label">Input + Output Breakdown</div>
+          <div id="m-breakdown" style="font-size:0.9rem;color:var(--muted);">$0.00 + $0.00</div>
+        </div>
+        <div class="calc-result">
+          <div class="stat-label">Estimated Total Cost</div>
+          <div id="m-total" style="font-size:1.25rem;font-weight:700;color:var(--accent-2);">$0.00</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="specs" class="panel">
+      <h2>Full Technical &amp; Pricing Specifications</h2>
+      <div class="table-wrap">
+        <table style="min-width:520px;">
+          <tbody>
+            <tr><th style="width:240px;">Model ID</th><td class="model-id">qwen/qwen3.5-flash-02-23</td></tr>
+            <tr><th>Provider</th><td>qwen</td></tr>
+            <tr><th>Primary Use Case</th><td><span class="badge b-use">multimodal</span></td></tr>
+            <tr><th>Prompt Price (per 1M tokens)</th><td class="num">$0.065</td></tr>
+            <tr><th>Completion Price (per 1M tokens)</th><td class="num">$0.260</td></tr>
+            <tr><th>Cache Read Price (per 1M tokens)</th><td class="num">Not supported / N/A</td></tr>
+            <tr><th>Cache Write Price (per 1M tokens)</th><td class="num">Not supported / N/A</td></tr>
+            <tr><th>Context Window</th><td class="num">1,000,000 tokens</td></tr>
+            <tr><th>Max Output Tokens</th><td class="num">65,536 tokens</td></tr>
+            <tr><th>Modality</th><td>text+image+video-&gt;text</td></tr>
+            <tr><th>Input / Output Modalities</th><td>In: text, image, video | Out: text</td></tr>
+            <tr><th>Supported Parameters</th><td><div class="chip-list"><span class="chip">frequency_penalty</span><span class="chip">include_reasoning</span><span class="chip">max_tokens</span><span class="chip">presence_penalty</span><span class="chip">reasoning</span><span class="chip">response_format</span><span class="chip">seed</span><span class="chip">stop</span><span class="chip">structured_outputs</span><span class="chip">temperature</span><span class="chip">tool_choice</span><span class="chip">tools</span><span class="chip">top_k</span><span class="chip">top_p</span></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    
+
+    <section id="alternatives" class="panel">
+      <h2>3 Cheapest Alternatives in &ldquo;multimodal&rdquo;</h2>
+      <div class="table-wrap">
+        <table style="min-width:580px;">
+          <thead>
+            <tr>
+              <th>Alternative Model</th>
+              <th>Provider</th>
+              <th>Context</th>
+              <th>Input / 1M</th>
+              <th>Output / 1M</th>
+              <th>Est. / 1k Tasks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a class="model-link" href="openrouter-auto.html">Auto Router</a><div class="model-id">openrouter/auto</div></td><td>openrouter</td><td class="num">2M</td><td class="num">$0.00</td><td class="num">$0.00</td><td class="num"><strong>$0.00</strong></td></tr>
+<tr><td><a class="model-link" href="openrouter-auto-beta.html">Auto Router (Beta)</a><div class="model-id">openrouter/auto-beta</div></td><td>openrouter</td><td class="num">2M</td><td class="num">$0.00</td><td class="num">$0.00</td><td class="num"><strong>$0.00</strong></td></tr>
+<tr><td><a class="model-link" href="openrouter-auto-code.html">Auto Code</a><div class="model-id">openrouter/auto-code</div></td><td>openrouter</td><td class="num">2M</td><td class="num">$0.00</td><td class="num">$0.00</td><td class="num"><strong>$0.00</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="ad-slot" aria-label="Affiliate partner card">
+      <div>
+        <span class="ad-tag">Affiliate Partner</span>
+        <strong style="margin-left:8px;">Optimize LLM Spend Across Providers</strong>
+        <div class="subtitle">Route traffic automatically across Gemini, Groq, Cerebras, and OpenRouter to avoid rate limits.</div>
+      </div>
+      <a class="ad-cta" href="../index.html#calculator" rel="sponsored nofollow">Compare All Models</a>
+    </aside>
+
+    <footer>
+      <a href="../index.html">Home</a> &middot;
+      <a href="../index.html#methodology">Methodology</a> &middot;
+      <a href="../index.html#privacy">Privacy Policy</a> &middot;
+      <a href="../sitemap.xml">Sitemap</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const promptPer1M = 0.065;
+      const completionPer1M = 0.26;
+      const isFree = false;
+      const tasksEl = document.getElementById("m-tasks");
+      const inEl = document.getElementById("m-in");
+      const outEl = document.getElementById("m-out");
+      const breakdownEl = document.getElementById("m-breakdown");
+      const totalEl = document.getElementById("m-total");
+
+      function fmt(val) {
+        if (val === 0) return "$0.00";
+        if (val < 0.01) return "$" + val.toFixed(4);
+        if (val < 1) return "$" + val.toFixed(3);
+        return "$" + val.toFixed(2);
+      }
+
+      function recalc() {
+        if (isFree) {
+          breakdownEl.textContent = "$0.00 input + $0.00 output";
+          totalEl.textContent = "$0.00 (Free)";
+          return;
+        }
+        const tasks = Math.max(1, Number(tasksEl.value) || 1000);
+        const inTok = Math.max(0, Number(inEl.value) || 0);
+        const outTok = Math.max(0, Number(outEl.value) || 0);
+        const inCost = tasks * (inTok / 1e6) * promptPer1M;
+        const outCost = tasks * (outTok / 1e6) * completionPer1M;
+        breakdownEl.textContent = fmt(inCost) + " in + " + fmt(outCost) + " out";
+        totalEl.textContent = fmt(inCost + outCost);
+      }
+
+      [tasksEl, inEl, outEl].forEach((el) => {
+        el.addEventListener("input", recalc);
+        el.addEventListener("change", recalc);
+      });
+      recalc();
+    })();
+  </script>
+</body>
+</html>

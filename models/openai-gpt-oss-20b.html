@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OpenAI: gpt-oss-20b API Pricing, Context Length &amp; Cost Calculator</title>
-  <meta name="description" content="OpenAI: gpt-oss-20b (openai/gpt-oss-20b) API pricing: $0.030 input / 1M, $0.130 output / 1M, 131,072 tokens context window, 117,964 tokens max output, benchmarks, and cost calculator.">
+  <meta name="description" content="OpenAI: gpt-oss-20b (openai/gpt-oss-20b) API pricing: $0.075 input / 1M, $0.300 output / 1M, 131,072 tokens context window, 65,536 tokens max output, benchmarks, and cost calculator.">
   <link rel="canonical" href="https://rajuakula19.github.io/ai-model-tracker/models/openai-gpt-oss-20b.html">
   <style>
     :root {
@@ -155,7 +155,7 @@
     <header>
       <div>
         <h1>OpenAI: gpt-oss-20b</h1>
-        <div class="subtitle"><span class="model-id">openai/gpt-oss-20b</span> &middot; <span class="badge b-use">reasoning</span></div>
+        <div class="subtitle"><span class="model-id">openai/gpt-oss-20b</span> &middot; <span class="badge b-use">reasoning</span> <span class="badge b-chg">CHANGED</span></div>
       </div>
       <nav>
         <a href="../index.html">All Models</a>
@@ -177,10 +177,10 @@
     <section class="panel"><h2>Overview</h2><p>gpt-oss-20b is an open-weight 21B parameter model released by OpenAI under the Apache 2.0 license. It uses a Mixture-of-Experts (MoE) architecture with 3.6B active parameters per forward pass, optimized for...</p></section>
 
     <section class="stats-grid" aria-label="Key pricing highlights">
-      <div class="stat-card"><div class="stat-label">Input Price / 1M</div><div class="stat-value">$0.030</div></div>
-      <div class="stat-card"><div class="stat-label">Output Price / 1M</div><div class="stat-value">$0.130</div></div>
+      <div class="stat-card"><div class="stat-label">Input Price / 1M</div><div class="stat-value">$0.075</div></div>
+      <div class="stat-card"><div class="stat-label">Output Price / 1M</div><div class="stat-value">$0.300</div></div>
       <div class="stat-card"><div class="stat-label">Context Window</div><div class="stat-value">131k</div></div>
-      <div class="stat-card"><div class="stat-label">Est. Cost / 1,000 Tasks</div><div class="stat-value" style="color:var(--accent-2)">$0.095</div></div>
+      <div class="stat-card"><div class="stat-label">Est. Cost / 1,000 Tasks</div><div class="stat-value" style="color:var(--accent-2)">$0.225</div></div>
     </section>
 
     <section id="model-calculator" class="panel">
@@ -217,12 +217,12 @@
             <tr><th style="width:240px;">Model ID</th><td class="model-id">openai/gpt-oss-20b</td></tr>
             <tr><th>Provider</th><td>openai</td></tr>
             <tr><th>Primary Use Case</th><td><span class="badge b-use">reasoning</span></td></tr>
-            <tr><th>Prompt Price (per 1M tokens)</th><td class="num">$0.030</td></tr>
-            <tr><th>Completion Price (per 1M tokens)</th><td class="num">$0.130</td></tr>
-            <tr><th>Cache Read Price (per 1M tokens)</th><td class="num">$0.030</td></tr>
+            <tr><th>Prompt Price (per 1M tokens)</th><td class="num">$0.075</td></tr>
+            <tr><th>Completion Price (per 1M tokens)</th><td class="num">$0.300</td></tr>
+            <tr><th>Cache Read Price (per 1M tokens)</th><td class="num">$0.037</td></tr>
             <tr><th>Cache Write Price (per 1M tokens)</th><td class="num">Not supported / N/A</td></tr>
             <tr><th>Context Window</th><td class="num">131,072 tokens</td></tr>
-            <tr><th>Max Output Tokens</th><td class="num">117,964 tokens</td></tr>
+            <tr><th>Max Output Tokens</th><td class="num">65,536 tokens</td></tr>
             <tr><th>Modality</th><td>text-&gt;text</td></tr>
             <tr><th>Input / Output Modalities</th><td>In: text | Out: text</td></tr>
             <tr><th>Supported Parameters</th><td><div class="chip-list"><span class="chip">frequency_penalty</span><span class="chip">include_reasoning</span><span class="chip">logit_bias</span><span class="chip">logprobs</span><span class="chip">max_tokens</span><span class="chip">min_p</span><span class="chip">presence_penalty</span><span class="chip">reasoning</span><span class="chip">reasoning_effort</span><span class="chip">repetition_penalty</span><span class="chip">response_format</span><span class="chip">seed</span><span class="chip">stop</span><span class="chip">structured_outputs</span><span class="chip">temperature</span><span class="chip">tool_choice</span><span class="chip">tools</span><span class="chip">top_k</span><span class="chip">top_logprobs</span><span class="chip">top_p</span></div></td></tr>
@@ -237,7 +237,7 @@
 <div class="stat-card"><div class="stat-label">Multilingual Index</div><div class="stat-value">0.752</div></div>
 </div>
 <h3>Design Arena</h3><div class="table-wrap"><table style="min-width:480px;"><thead><tr><th>Arena</th><th>Category</th><th>Elo</th><th>Win Rate</th><th>Rank</th></tr></thead><tbody>
-<tr><td>models</td><td>dataviz</td><td class="num">933</td><td class="num">39.7%</td><td class="num">#134</td></tr>
+<tr><td>models</td><td>dataviz</td><td class="num">933</td><td class="num">39.7%</td><td class="num">#135</td></tr>
 <tr><td>models</td><td>website</td><td class="num">893</td><td class="num">27.9%</td><td class="num">#151</td></tr>
 </tbody></table></div>
 </section>
@@ -258,8 +258,8 @@
           </thead>
           <tbody>
             <tr><td><a class="model-link" href="nvidia-nemotron-3-ultra-550b-a55b-free.html">NVIDIA: Nemotron 3 Ultra (free)</a><div class="model-id">nvidia/nemotron-3-ultra-550b-a55b:free</div></td><td>nvidia</td><td class="num">1M</td><td class="num">Free ($0.00)</td><td class="num">Free ($0.00)</td><td class="num"><strong>$0.00</strong></td></tr>
-<tr><td><a class="model-link" href="nvidia-nemotron-3-5-lightning-free.html">NVIDIA: Nemotron 3.5 Lightning (free)</a><div class="model-id">nvidia/nemotron-3.5-lightning:free</div></td><td>nvidia</td><td class="num">1M</td><td class="num">Free ($0.00)</td><td class="num">Free ($0.00)</td><td class="num"><strong>$0.00</strong></td></tr>
-<tr><td><a class="model-link" href="inclusionai-ling-3-0-tiny.html">inclusionAI: Ling 3.0 Tiny</a><div class="model-id">inclusionai/ling-3.0-tiny</div></td><td>inclusionai</td><td class="num">262k</td><td class="num">$0.015</td><td class="num">$0.045</td><td class="num"><strong>$0.037</strong></td></tr>
+<tr><td><a class="model-link" href="sao10k-l3-lunaris-8b.html">Sao10K: Llama 3 8B Lunaris</a><div class="model-id">sao10k/l3-lunaris-8b</div></td><td>sao10k</td><td class="num">8k</td><td class="num">$0.040</td><td class="num">$0.050</td><td class="num"><strong>$0.065</strong></td></tr>
+<tr><td><a class="model-link" href="openai-gpt-oss-20b-batch.html">OpenAI: gpt-oss-20b (batch)</a><div class="model-id">openai/gpt-oss-20b:batch</div></td><td>openai</td><td class="num">131k</td><td class="num">$0.024</td><td class="num">$0.112</td><td class="num"><strong>$0.080</strong></td></tr>
           </tbody>
         </table>
       </div>
@@ -284,8 +284,8 @@
 
   <script>
     (function () {
-      const promptPer1M = 0.03;
-      const completionPer1M = 0.13;
+      const promptPer1M = 0.075;
+      const completionPer1M = 0.3;
       const isFree = false;
       const tasksEl = document.getElementById("m-tasks");
       const inEl = document.getElementById("m-in");

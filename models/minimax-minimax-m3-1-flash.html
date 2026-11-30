@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MiniMax: MiniMax M3.1 Flash API Pricing, Context Length &amp; Cost Calculator</title>
-  <meta name="description" content="MiniMax: MiniMax M3.1 Flash (minimax/minimax-m3.1-flash) API pricing: $0.075 input / 1M, $0.300 output / 1M, 1,048,576 tokens context window, 524,288 tokens max output, benchmarks, and cost calculator.">
+  <meta name="description" content="MiniMax: MiniMax M3.1 Flash (minimax/minimax-m3.1-flash) API pricing: $0.150 input / 1M, $0.600 output / 1M, 1,048,576 tokens context window, 524,288 tokens max output, benchmarks, and cost calculator.">
   <link rel="canonical" href="https://rajuakula19.github.io/ai-model-tracker/models/minimax-minimax-m3-1-flash.html">
   <style>
     :root {
@@ -155,7 +155,7 @@
     <header>
       <div>
         <h1>MiniMax: MiniMax M3.1 Flash</h1>
-        <div class="subtitle"><span class="model-id">minimax/minimax-m3.1-flash</span> &middot; <span class="badge b-use">multimodal</span></div>
+        <div class="subtitle"><span class="model-id">minimax/minimax-m3.1-flash</span> &middot; <span class="badge b-use">multimodal</span> <span class="badge b-chg">CHANGED</span></div>
       </div>
       <nav>
         <a href="../index.html">All Models</a>
@@ -177,10 +177,10 @@
     <section class="panel"><h2>Overview</h2><p>MiniMax-M3.1-Flash is a multimodal model from MiniMax. Compared with M3, it delivers significant improvements across multiple benchmarks, particularly in complex agentic tasks, coding, and cybersecurity. It is built for complex,...</p></section>
 
     <section class="stats-grid" aria-label="Key pricing highlights">
-      <div class="stat-card"><div class="stat-label">Input Price / 1M</div><div class="stat-value">$0.075</div></div>
-      <div class="stat-card"><div class="stat-label">Output Price / 1M</div><div class="stat-value">$0.300</div></div>
+      <div class="stat-card"><div class="stat-label">Input Price / 1M</div><div class="stat-value">$0.150</div></div>
+      <div class="stat-card"><div class="stat-label">Output Price / 1M</div><div class="stat-value">$0.600</div></div>
       <div class="stat-card"><div class="stat-label">Context Window</div><div class="stat-value">1M</div></div>
-      <div class="stat-card"><div class="stat-label">Est. Cost / 1,000 Tasks</div><div class="stat-value" style="color:var(--accent-2)">$0.225</div></div>
+      <div class="stat-card"><div class="stat-label">Est. Cost / 1,000 Tasks</div><div class="stat-value" style="color:var(--accent-2)">$0.450</div></div>
     </section>
 
     <section id="model-calculator" class="panel">
@@ -217,9 +217,9 @@
             <tr><th style="width:240px;">Model ID</th><td class="model-id">minimax/minimax-m3.1-flash</td></tr>
             <tr><th>Provider</th><td>minimax</td></tr>
             <tr><th>Primary Use Case</th><td><span class="badge b-use">multimodal</span></td></tr>
-            <tr><th>Prompt Price (per 1M tokens)</th><td class="num">$0.075</td></tr>
-            <tr><th>Completion Price (per 1M tokens)</th><td class="num">$0.300</td></tr>
-            <tr><th>Cache Read Price (per 1M tokens)</th><td class="num">$0.0075</td></tr>
+            <tr><th>Prompt Price (per 1M tokens)</th><td class="num">$0.150</td></tr>
+            <tr><th>Completion Price (per 1M tokens)</th><td class="num">$0.600</td></tr>
+            <tr><th>Cache Read Price (per 1M tokens)</th><td class="num">$0.015</td></tr>
             <tr><th>Cache Write Price (per 1M tokens)</th><td class="num">Not supported / N/A</td></tr>
             <tr><th>Context Window</th><td class="num">1,048,576 tokens</td></tr>
             <tr><th>Max Output Tokens</th><td class="num">524,288 tokens</td></tr>
@@ -286,8 +286,8 @@
 
   <script>
     (function () {
-      const promptPer1M = 0.075;
-      const completionPer1M = 0.3;
+      const promptPer1M = 0.15;
+      const completionPer1M = 0.6;
       const isFree = false;
       const tasksEl = document.getElementById("m-tasks");
       const inEl = document.getElementById("m-in");

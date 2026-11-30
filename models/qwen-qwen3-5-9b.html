@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Qwen: Qwen3.5-9B API Pricing, Context Length &amp; Cost Calculator</title>
-  <meta name="description" content="Qwen: Qwen3.5-9B (qwen/qwen3.5-9b) API pricing: $0.085 input / 1M, $0.125 output / 1M, 262,144 tokens context window, 40,960 tokens max output, benchmarks, and cost calculator.">
+  <meta name="description" content="Qwen: Qwen3.5-9B (qwen/qwen3.5-9b) API pricing: $0.067 input / 1M, $0.098 output / 1M, 262,144 tokens context window, 40,960 tokens max output, benchmarks, and cost calculator.">
   <link rel="canonical" href="https://rajuakula19.github.io/ai-model-tracker/models/qwen-qwen3-5-9b.html">
   <style>
     :root {
@@ -155,7 +155,7 @@
     <header>
       <div>
         <h1>Qwen: Qwen3.5-9B</h1>
-        <div class="subtitle"><span class="model-id">qwen/qwen3.5-9b</span> &middot; <span class="badge b-use">multimodal</span></div>
+        <div class="subtitle"><span class="model-id">qwen/qwen3.5-9b</span> &middot; <span class="badge b-use">multimodal</span> <span class="badge b-drop">PRICE DROP</span></div>
       </div>
       <nav>
         <a href="../index.html">All Models</a>
@@ -177,10 +177,10 @@
     <section class="panel"><h2>Overview</h2><p>Qwen3.5-9B is a multimodal foundation model from the Qwen3.5 family, designed to deliver strong reasoning, coding, and visual understanding in an efficient 9B-parameter architecture. It uses a unified vision-language design...</p></section>
 
     <section class="stats-grid" aria-label="Key pricing highlights">
-      <div class="stat-card"><div class="stat-label">Input Price / 1M</div><div class="stat-value">$0.085</div></div>
-      <div class="stat-card"><div class="stat-label">Output Price / 1M</div><div class="stat-value">$0.125</div></div>
+      <div class="stat-card"><div class="stat-label">Input Price / 1M</div><div class="stat-value">$0.067</div></div>
+      <div class="stat-card"><div class="stat-label">Output Price / 1M</div><div class="stat-value">$0.098</div></div>
       <div class="stat-card"><div class="stat-label">Context Window</div><div class="stat-value">262k</div></div>
-      <div class="stat-card"><div class="stat-label">Est. Cost / 1,000 Tasks</div><div class="stat-value" style="color:var(--accent-2)">$0.147</div></div>
+      <div class="stat-card"><div class="stat-label">Est. Cost / 1,000 Tasks</div><div class="stat-value" style="color:var(--accent-2)">$0.116</div></div>
     </section>
 
     <section id="model-calculator" class="panel">
@@ -217,9 +217,9 @@
             <tr><th style="width:240px;">Model ID</th><td class="model-id">qwen/qwen3.5-9b</td></tr>
             <tr><th>Provider</th><td>qwen</td></tr>
             <tr><th>Primary Use Case</th><td><span class="badge b-use">multimodal</span></td></tr>
-            <tr><th>Prompt Price (per 1M tokens)</th><td class="num">$0.085</td></tr>
-            <tr><th>Completion Price (per 1M tokens)</th><td class="num">$0.125</td></tr>
-            <tr><th>Cache Read Price (per 1M tokens)</th><td class="num">$0.076</td></tr>
+            <tr><th>Prompt Price (per 1M tokens)</th><td class="num">$0.067</td></tr>
+            <tr><th>Completion Price (per 1M tokens)</th><td class="num">$0.098</td></tr>
+            <tr><th>Cache Read Price (per 1M tokens)</th><td class="num">$0.060</td></tr>
             <tr><th>Cache Write Price (per 1M tokens)</th><td class="num">Not supported / N/A</td></tr>
             <tr><th>Context Window</th><td class="num">262,144 tokens</td></tr>
             <tr><th>Max Output Tokens</th><td class="num">40,960 tokens</td></tr>
@@ -279,8 +279,8 @@
 
   <script>
     (function () {
-      const promptPer1M = 0.085;
-      const completionPer1M = 0.125;
+      const promptPer1M = 0.067;
+      const completionPer1M = 0.098;
       const isFree = false;
       const tasksEl = document.getElementById("m-tasks");
       const inEl = document.getElementById("m-in");
